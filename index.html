@@ -163,6 +163,61 @@
       pointer-events: none;
     }
 
+    .entry__orientation {
+      display: grid;
+      justify-items: center;
+      gap: 0.8rem;
+      color: var(--fg-soft);
+      padding: 0.4rem 1rem 0.2rem;
+    }
+
+    .entry__phone {
+      position: relative;
+      width: 38px;
+      height: 66px;
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      border-radius: 10px;
+      opacity: 0.96;
+      transform: rotate(90deg);
+      animation: phone-tilt 3.8s ease-in-out infinite;
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.06),
+        0 0 24px rgba(255, 255, 255, 0.06);
+    }
+
+    .entry__phone::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 6px;
+    }
+
+    .entry__phone::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 4px;
+      width: 10px;
+      height: 2px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateX(-50%);
+    }
+
+    .entry__orientation-text {
+      padding: 0.48rem 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.035);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-indent: 0.16em;
+      color: rgba(243, 245, 247, 0.82);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+    }
+
     .entry__mark {
       font-size: 0.72rem;
       letter-spacing: 0.28em;
@@ -531,6 +586,18 @@
       }
     }
 
+    @keyframes phone-tilt {
+      0%,
+      100% {
+        transform: rotate(90deg);
+        opacity: 0.7;
+      }
+      50% {
+        transform: rotate(90deg) translateY(-2px);
+        opacity: 0.96;
+      }
+    }
+
     @media (min-width: 768px) {
       :root {
         --mask-edge: 12%;
@@ -548,6 +615,10 @@
 
       .entry__gate {
         width: min(420px, 70vw);
+      }
+
+      .entry__orientation-text {
+        font-size: 0.82rem;
       }
 
       .zenith {
@@ -638,6 +709,10 @@
     <section class="entry" id="entry" aria-label="进入展厅">
       <div class="entry__frame">
         <div class="entry__mark" aria-hidden="true">NFC EXHIBIT</div>
+        <div class="entry__orientation" aria-hidden="true">
+          <div class="entry__phone"></div>
+          <div class="entry__orientation-text">横屏观看</div>
+        </div>
         <button class="entry__gate" id="enterGate" type="button" aria-label="进入展厅">
           <span class="entry__label">进入展厅</span>
         </button>
