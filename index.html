@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>杨瀚森666666666</title>
+  <style>
+    :root {
+      --bg: #050608;
+      --bg-deep: #020304;
+      --fg: #f3f5f7;
+      --fg-soft: rgba(243, 245, 247, 0.32);
+      --fg-faint: rgba(243, 245, 247, 0.12);
+      --line: rgba(243, 245, 247, 0.09);
+      --mask-edge: 12%;
+      --main-size: clamp(3.2rem, 8.6vw, 8rem);
+      --sub-size: clamp(1rem, 2.1vw, 1.7rem);
+      --wide-gap: clamp(2rem, 5vw, 5rem);
+      --tight-gap: clamp(1.2rem, 3vw, 2.8rem);
+      --top-speed: 34s;
+      --main-speed: 24s;
+      --bottom-speed: 40s;
+      --frame-pad: max(18px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #000;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      color: var(--fg);
+      font-family:
+        "PingFang SC",
+        "Hiragino Sans GB",
+        "Microsoft YaHei UI",
+        "Microsoft YaHei",
+        "Noto Sans CJK SC",
+        "Source Han Sans SC",
+        system-ui,
+        sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    .stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.035), transparent 24%),
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.02), transparent 42%),
+        linear-gradient(180deg, #0a0c0f 0%, var(--bg) 46%, var(--bg-deep) 100%);
+      isolation: isolate;
+    }
+
+    .stage::before,
+    .stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .stage::before {
+      background:
+        linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.03) 50%, transparent 100%),
+        linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.018) 50%, transparent 100%),
+        repeating-linear-gradient(
+          90deg,
+          transparent 0 64px,
+          rgba(255, 255, 255, 0.015) 64px 65px
+        );
+      opacity: 0.4;
+    }
+
+    .stage::after {
+      inset: 9% 4%;
+      border: 1px solid var(--line);
+      mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
+      -webkit-mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
+    }
+
+    .wash {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.42), transparent 22%, transparent 78%, rgba(0, 0, 0, 0.58)),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.75), transparent 12%, transparent 88%, rgba(0, 0, 0, 0.75));
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .panel {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: var(--frame-pad);
+      display: grid;
+      place-items: center;
+    }
+
+    .installation {
+      position: relative;
+      width: min(1400px, 100%);
+      height: min(72vh, 760px);
+      min-height: 320px;
+      display: grid;
+      align-content: center;
+      gap: clamp(0.75rem, 2vh, 1.5rem);
+    }
+
+    .focus {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.07), transparent 18%),
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.03), transparent 34%);
+      filter: blur(18px);
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .lane {
+      position: relative;
+      overflow: hidden;
+      mask-image: linear-gradient(
+        90deg,
+        transparent 0,
+        #000 var(--mask-edge),
+        #000 calc(100% - var(--mask-edge)),
+        transparent 100%
+      );
+      -webkit-mask-image: linear-gradient(
+        90deg,
+        transparent 0,
+        #000 var(--mask-edge),
+        #000 calc(100% - var(--mask-edge)),
+        transparent 100%
+      );
+    }
+
+    .lane::before,
+    .lane::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--line), transparent);
+      pointer-events: none;
+    }
+
+    .lane::before {
+      top: 0;
+    }
+
+    .lane::after {
+      bottom: 0;
+    }
+
+    .lane.top,
+    .lane.bottom {
+      height: clamp(3.2rem, 8vw, 5.4rem);
+      opacity: 0.7;
+    }
+
+    .lane.main {
+      height: clamp(7.5rem, 18vw, 13rem);
+      display: flex;
+      align-items: center;
+    }
+
+    .track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .lane[data-direction="left"] .track {
+      animation: drift-left var(--speed) linear infinite;
+    }
+
+    .lane[data-direction="right"] .track {
+      animation: drift-right var(--speed) linear infinite;
+    }
+
+    .group {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      gap: var(--group-gap);
+      padding-right: var(--group-gap);
+    }
+
+    .token {
+      position: relative;
+      flex-shrink: 0;
+      white-space: nowrap;
+      color: var(--token-color);
+      letter-spacing: var(--token-spacing);
+      line-height: 1;
+      font-weight: var(--token-weight);
+      font-size: var(--token-size);
+      padding-right: calc(var(--token-gap) * 0.7);
+      text-transform: none;
+    }
+
+    .token::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: 0;
+      width: calc(var(--token-gap) * 0.42);
+      height: 1px;
+      background: var(--divider-color);
+      transform: translateY(-50%);
+      opacity: 0.9;
+    }
+
+    .lane.top .token,
+    .lane.bottom .token {
+      --token-size: var(--sub-size);
+      --token-gap: var(--tight-gap);
+      --token-spacing: 0.24em;
+      --token-weight: 500;
+      --token-color: rgba(243, 245, 247, 0.44);
+      --divider-color: rgba(243, 245, 247, 0.18);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lane.main .token {
+      --token-size: var(--main-size);
+      --token-gap: var(--wide-gap);
+      --token-spacing: 0.08em;
+      --token-weight: 600;
+      --token-color: rgba(243, 245, 247, 0.98);
+      --divider-color: rgba(243, 245, 247, 0.12);
+      background: linear-gradient(180deg, #ffffff 0%, #e9edf2 50%, #c5cbd4 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 16px rgba(255, 255, 255, 0.04);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lane.main .group {
+      gap: calc(var(--wide-gap) * 0.9);
+      padding-right: calc(var(--wide-gap) * 0.9);
+    }
+
+    .lane.bottom {
+      filter: blur(0.2px);
+    }
+
+    .lane.bottom .token {
+      color: rgba(243, 245, 247, 0.26);
+    }
+
+    .caption {
+      position: absolute;
+      left: max(18px, env(safe-area-inset-left));
+      right: max(18px, env(safe-area-inset-right));
+      bottom: max(18px, env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      z-index: 2;
+      color: var(--fg-faint);
+      font-size: clamp(0.62rem, 1vw, 0.8rem);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+
+    @keyframes drift-left {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+      to {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    @keyframes drift-right {
+      from {
+        transform: translate3d(-50%, 0, 0);
+      }
+      to {
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      :root {
+        --mask-edge: 7%;
+        --main-size: clamp(2.6rem, 10.8vw, 4.8rem);
+        --sub-size: clamp(0.85rem, 3vw, 1.1rem);
+        --wide-gap: clamp(1.6rem, 5vw, 2.6rem);
+        --tight-gap: clamp(0.8rem, 3vw, 1.5rem);
+        --top-speed: 28s;
+        --main-speed: 18s;
+        --bottom-speed: 32s;
+      }
+
+      .installation {
+        width: 100%;
+        height: min(64vh, 520px);
+      }
+
+      .lane.top,
+      .lane.bottom {
+        height: clamp(2.6rem, 9vw, 4rem);
+      }
+
+      .lane.main {
+        height: clamp(6.5rem, 24vw, 9.4rem);
+      }
+
+      .lane.top .token,
+      .lane.bottom .token {
+        --token-spacing: 0.16em;
+      }
+
+      .caption {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .caption span:last-child {
+        display: none;
+      }
+    }
+
+    @media (max-height: 560px) and (orientation: landscape) {
+      :root {
+        --mask-edge: 5%;
+        --main-size: clamp(3.2rem, 10.4vh, 5.5rem);
+        --sub-size: clamp(0.9rem, 2.5vh, 1.2rem);
+        --top-speed: 26s;
+        --main-speed: 17s;
+        --bottom-speed: 30s;
+      }
+
+      .installation {
+        height: min(82vh, 420px);
+        gap: 0.65rem;
+      }
+
+      .lane.top,
+      .lane.bottom {
+        height: clamp(2.8rem, 9.5vh, 4rem);
+      }
+
+      .lane.main {
+        height: clamp(7rem, 23vh, 9.5rem);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lane[data-direction] .track {
+        animation-duration: 60s;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" aria-label="杨瀚森666666666 动态文字装置">
+    <div class="wash" aria-hidden="true"></div>
+    <div class="panel">
+      <section class="installation" aria-hidden="true">
+        <div class="focus"></div>
+
+        <div class="lane top" data-direction="right" data-speed="34" data-density="compact">
+          <div class="track">
+            <div class="group"></div>
+            <div class="group"></div>
+          </div>
+        </div>
+
+        <div class="lane main" data-direction="left" data-speed="24" data-density="wide">
+          <div class="track">
+            <div class="group"></div>
+            <div class="group"></div>
+          </div>
+        </div>
+
+        <div class="lane bottom" data-direction="right" data-speed="40" data-density="compact">
+          <div class="track">
+            <div class="group"></div>
+            <div class="group"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="caption" aria-hidden="true">
+      <span>YANG HANSEN</span>
+      <span>DYNAMIC TYPE INSTALLATION</span>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const phrase = "杨瀚森666666666";
+      const lanes = document.querySelectorAll(".lane");
+
+      function buildLane(lane) {
+        const groups = lane.querySelectorAll(".group");
+        const density = lane.dataset.density === "wide" ? 4 : 7;
+        const multiplier = window.innerWidth < 768 ? 2 : 3;
+        const repeatCount = density + multiplier;
+
+        groups.forEach((group) => {
+          group.textContent = "";
+
+          for (let i = 0; i < repeatCount; i += 1) {
+            const token = document.createElement("span");
+            token.className = "token";
+            token.textContent = phrase;
+            group.appendChild(token);
+          }
+        });
+
+        lane.style.setProperty("--speed", (lane.dataset.speed || 24) + "s");
+        lane.style.setProperty(
+          "--group-gap",
+          lane.dataset.density === "wide" ? "var(--wide-gap)" : "var(--tight-gap)"
+        );
+      }
+
+      function buildAll() {
+        lanes.forEach(buildLane);
+      }
+
+      let resizeTimer = 0;
+      buildAll();
+
+      window.addEventListener("resize", function () {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(buildAll, 120);
+      });
+    })();
+  </script>
+</body>
+</html>
